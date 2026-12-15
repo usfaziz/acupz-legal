@@ -1,43 +1,734 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AcupZ — Local Football & Futsal Tournaments</title>
-<meta name="description" content="AcupZ is the complete platform for local football and futsal tournaments: fixtures, live scores, standings, players, clubs and organisers. Operated by ACUPZ PTY LTD, Australia.">
-<style>
-  :root{--bg:#0F2E24;--accent:#37B48F;--ink:#1a1a1a;--muted:#6b7280}
-  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);line-height:1.6}
-  header{background:var(--bg);color:#fff;padding:64px 20px;text-align:center}
-  header h1{margin:0 0 8px;font-size:44px;letter-spacing:1px} header p{margin:0;font-size:18px;opacity:.9}
-  .badge{display:inline-block;margin-top:20px;background:var(--accent);color:#062018;font-weight:700;padding:10px 18px;border-radius:999px}
-  main{max-width:860px;margin:0 auto;padding:40px 20px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:24px}
-  .card{border:1px solid #e5e7eb;border-radius:14px;padding:20px} .card h3{margin:0 0 6px;color:var(--bg)}
-  .card p{margin:0;color:var(--muted);font-size:15px}
-  h2{color:var(--bg);margin-top:40px}
-  footer{border-top:1px solid #e5e7eb;margin-top:48px;padding:24px 20px;text-align:center;color:var(--muted);font-size:14px}
-  footer a{color:var(--bg);margin:0 10px;text-decoration:none;font-weight:600}
-</style></head><body>
-<header>
-  <h1>AcupZ</h1>
-  <p>The complete platform for local football &amp; futsal tournaments</p>
-  <span class="badge">Coming soon on the App Store &amp; Google Play</span>
-</header>
-<main>
-  <h2>Everything a local tournament needs</h2>
-  <div class="grid">
-    <div class="card"><h3>Organisers</h3><p>Create tournaments, build groups and brackets, schedule fixtures and run live match control from your phone.</p></div>
-    <div class="card"><h3>Clubs &amp; Coaches</h3><p>Manage rosters, register for tournaments, confirm results and follow standings in real time.</p></div>
-    <div class="card"><h3>Players</h3><p>Verified profiles, career statistics, badges and a Pro tier to stand out.</p></div>
-    <div class="card"><h3>Fans</h3><p>Follow your team, get live scores and match notifications, in 45+ languages.</p></div>
+<!doctype html>
+<html lang="en" dir="ltr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AcupZ — Football &amp; Futsal Tournaments, Live</title>
+<meta name="description" content="AcupZ brings organisers, clubs, players, coaches, referees and fans together: fixtures, live scores, standings and knockout brackets for local football and futsal tournaments. Free on iPhone and Android.">
+<meta name="theme-color" content="#07090C">
+<meta name="apple-itunes-app" content="app-id=6835291820">
+<link rel="canonical" href="https://acupz.app/">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AcupZ">
+<meta property="og:url" content="https://acupz.app/">
+<meta property="og:title" content="AcupZ — Football &amp; Futsal Tournaments, Live">
+<meta property="og:description" content="Fixtures, live scores, standings and brackets for local football and futsal tournaments. Free on iPhone and Android.">
+<meta property="og:image" content="https://acupz.app/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Montserrat:wght@800;900&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<script>
+  // Set language + direction before first paint (avoids a flash of the wrong layout).
+  (function(){var d=document.documentElement,l=null;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('acupz-lang')}catch(e){}
+  if(l!=='ar'&&l!=='en'){l=((navigator.languages&&navigator.languages[0])||navigator.language||'en').slice(0,2).toLowerCase()==='ar'?'ar':'en'}
+  d.lang=l;d.dir=l==='ar'?'rtl':'ltr';d.className='js';})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"AcupZ","operatingSystem":"iOS, Android","applicationCategory":"SportsApplication","description":"Fixtures, live scores, standings and brackets for local football and futsal tournaments.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ACUPZ PTY LTD","email":"admin@acupz.app","url":"https://acupz.app/"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<!-- Icon sprite -->
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE7A8"/><stop offset=".5" stop-color="#F2C14E"/><stop offset="1" stop-color="#B8892B"/></linearGradient>
+    <linearGradient id="brandG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5BE7BE"/><stop offset="1" stop-color="#1FA582"/></linearGradient>
+    <linearGradient id="blueG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FB0FF"/><stop offset="1" stop-color="#3D6BE0"/></linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".5"/></filter>
+  </defs>
+  <symbol id="ball" viewBox="-24 -24 48 48">
+    <clipPath id="ballClip"><circle r="22"/></clipPath>
+    <circle r="22" fill="#F4F7FA"/>
+    <g clip-path="url(#ballClip)" fill="#0B0E13" stroke="#0B0E13" stroke-width="1.3">
+      <path d="M0-8 7.6-2.5 4.7 6.5-4.7 6.5-7.6-2.5Z"/>
+      <g><path d="M0-14 6-18.5 4-25-4-25-6-18.5Z"/><path d="M0-8V-14" fill="none"/></g>
+      <g transform="rotate(72)"><path d="M0-14 6-18.5 4-25-4-25-6-18.5Z"/><path d="M0-8V-14" fill="none"/></g>
+      <g transform="rotate(144)"><path d="M0-14 6-18.5 4-25-4-25-6-18.5Z"/><path d="M0-8V-14" fill="none"/></g>
+      <g transform="rotate(216)"><path d="M0-14 6-18.5 4-25-4-25-6-18.5Z"/><path d="M0-8V-14" fill="none"/></g>
+      <g transform="rotate(288)"><path d="M0-14 6-18.5 4-25-4-25-6-18.5Z"/><path d="M0-8V-14" fill="none"/></g>
+    </g>
+    <circle r="21.5" fill="none" stroke="#C7D0D9" stroke-width="1"/>
+  </symbol>
+  <symbol id="trophyS" viewBox="0 0 24 24">
+    <path d="M7 3h10v6a5 5 0 0 1-10 0z" fill="url(#goldG)"/>
+    <path d="M7 5H4a3.5 3.5 0 0 0 3.5 5M17 5h3a3.5 3.5 0 0 1-3.5 5" fill="none" stroke="#F2C14E" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="10.5" y="13.5" width="3" height="4" fill="#D9A93A"/><rect x="7" y="17.5" width="10" height="3.5" rx="1" fill="url(#goldG)"/>
+  </symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M9.5 17h5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M12 8.5l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z"/></symbol>
+  <symbol id="i-shirt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4L4 7l2 4 2-1v10h8V10l2 1 2-4-4.5-3c-.6 1.4-1.9 2.3-3.5 2.3S9.1 5.4 8.5 4z"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5h6v3H9zM7 5H5.5v15.5h13V5H17"/><path d="M8.5 11l2 2M10.5 11l-2 2M14.5 16.5a1.5 1.5 0 1 0 0-.01M10.5 15.5c1.5 0 3-1 3.5-3.5"/></symbol>
+  <symbol id="i-whistle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8h8v4h-4.2A6 6 0 1 1 13 8z"/><path d="M8.5 14h.01M13 8V5M10 5.5l-1-1.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-heart-f" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-stopwatch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2.5 2.5M10 2.5h4M18.5 6.5l1.5-1.5"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9 4.5v15"/></symbol>
+  <symbol id="i-bracket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h5M3 10h5M8 5v5M8 7.5h4M3 14h5M3 19h5M8 14v5M8 16.5h4M12 7.5v9M12 12h4"/><path d="M16 10h5v4h-5z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 16l5-5 4 4 3-3 5 5M15.5 9h.01"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="13" rx="2.5"/><path d="M10 9v5l4.5-2.5zM8 21h8"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16v-5a6 6 0 0 0-12 0v5l-2 2h16zM10 21a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-verified" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l9.5 9.5-9.5 9.5L2.5 12z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.5V5.5l8-2v17M12 8.5l8 2.5v9.5M2.5 20.5h19M7.5 8.5h1M7.5 12h1M7.5 15.5h1M15.5 13.5h1M15.5 17h1"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10.5l7 3 3 7.5z"/><path d="M10 13.5L21 3"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.3h.01"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></symbol>
+  <symbol id="i-spark" viewBox="-8 -8 16 16"><path fill="currentColor" d="M0-7.5 1.7-1.7 7.5 0 1.7 1.7 0 7.5-1.7 1.7-7.5 0-1.7-1.7Z"/></symbol>
+  <symbol id="diamond" viewBox="0 0 48 48">
+    <rect x="9" y="9" width="30" height="30" rx="6" transform="rotate(45 24 24)" fill="url(#goldG)" stroke="#07090C" stroke-width="3"/>
+    <path d="M16.5 24.5l5 5 10-10.5" fill="none" stroke="#3A2A05" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="AcupZ"><span class="wordmark">Acup<b>Z</b></span></a>
+    <nav class="links" id="navlinks" aria-label="Main">
+      <a href="#how" data-i18n="nav.how">How it works</a>
+      <a href="#accounts" data-i18n="nav.accounts">Accounts</a>
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#pro" data-i18n="nav.pro">Pro</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang" id="langBtn" type="button" data-i18n-aria="lang.aria" aria-label="Switch language">
+        <svg><use href="#i-globe"/></svg><span id="langLabel">عربي</span>
+      </button>
+      <a class="btn btn-brand btn-sm" href="#get" data-get-app><svg><use href="#i-phone"/></svg><span data-i18n="nav.download">Get the app</span></a>
+      <button class="burger" id="burger" type="button" aria-controls="navlinks" aria-expanded="false" data-i18n-aria="nav.menu" aria-label="Menu"><span></span><span></span></button>
+    </div>
   </div>
+</header>
 
-  <h2>AcupZ Pro</h2>
-  <p>Optional monthly or annual subscriptions unlock the Pro badge, account verification and advanced tools for Players/Coaches, Clubs and Organisers. Subscriptions are billed through the App Store or Google Play and can be cancelled at any time.</p>
+<main id="main">
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"><div class="grid-bg"></div><div class="glow g1"></div><div class="glow g2"></div></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <span class="eyebrow reveal"><i class="dot"></i><span data-i18n="hero.eyebrow">Football &amp; futsal tournaments</span></span>
+      <h1 class="reveal" data-i18n="hero.title">Your tournament,<br><span class="grad">live in every pocket.</span></h1>
+      <p class="lead reveal" data-i18n="hero.lead">AcupZ brings organisers, clubs, players, coaches, referees and fans together in one app — fixtures, live scores, standings and knockout brackets, updated the moment it happens on the pitch.</p>
+      <div class="stores reveal">
+        <a class="store" data-store="ios" href="https://apps.apple.com/app/acupz/id6835291820" target="_blank" rel="noopener"><img data-badge="app-store" src="assets/app-store-en.png" alt="Download on the App Store" width="162" height="54"></a>
+        <a class="store" data-store="android" href="https://play.google.com/store/apps/details?id=com.acupz.app" target="_blank" rel="noopener"><img data-badge="google-play" src="assets/google-play-en.png" alt="Get it on Google Play" width="181" height="54"></a>
+      </div>
+      <div class="hero-meta reveal">
+        <div class="qr"><img src="assets/qr.svg" alt="" width="66" height="66"><span data-i18n="hero.qr">Scan with your phone camera to download</span></div>
+        <span class="free"><svg><use href="#i-check"/></svg><span data-i18n="hero.free">Free on iPhone &amp; Android</span></span>
+      </div>
+    </div>
 
-  <h2>Contact</h2>
-  <p>ACUPZ PTY LTD — Australia<br>Email: <a href="mailto:acupz.app@gmail.com">acupz.app@gmail.com</a></p>
+    <div class="hero-art reveal" aria-hidden="true">
+      <svg viewBox="0 0 460 540">
+        <defs>
+          <linearGradient id="phoneEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A4552"/><stop offset=".5" stop-color="#141A21"/><stop offset="1" stop-color="#2A333D"/></linearGradient>
+          <radialGradient id="screenGlow" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#143229"/><stop offset=".55" stop-color="#0A0E13"/></radialGradient>
+          <clipPath id="screenClip"><rect x="132" y="34" width="216" height="472" rx="34"/></clipPath>
+          <clipPath id="avClip"><circle cx="404" cy="136" r="25"/></clipPath>
+        </defs>
+        <circle cx="240" cy="280" r="210" fill="none" stroke="rgba(255,255,255,.045)" stroke-width="2"/>
+        <circle cx="240" cy="280" r="140" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="2"/>
+        <g class="float-slow">
+          <rect x="120" y="22" width="240" height="496" rx="44" fill="url(#phoneEdge)"/>
+          <rect x="128" y="30" width="224" height="480" rx="38" fill="#05070A"/>
+          <rect x="132" y="34" width="216" height="472" rx="34" fill="url(#screenGlow)"/>
+          <g clip-path="url(#screenClip)">
+            <rect x="205" y="44" width="70" height="20" rx="10" fill="#000"/>
+            <text x="152" y="96" font-family="Montserrat,Cairo,sans-serif" font-weight="800" font-size="19" fill="#fff">Acup<tspan fill="#27C198">Z</tspan></text>
+            <circle cx="326" cy="90" r="12" fill="#121920" stroke="#22303C"/>
+            <circle cx="324.5" cy="88.5" r="4" fill="none" stroke="#9AA6B3" stroke-width="1.6"/><path d="M327.5 91.5l3 3" stroke="#9AA6B3" stroke-width="1.6" stroke-linecap="round"/>
+            <rect x="152" y="106" width="90" height="18" rx="9" fill="#121920"/><circle cx="163" cy="115" r="3" fill="#27C198"/><rect x="171" y="113" width="60" height="4" rx="2" fill="#3A4654"/>
+            <!-- live match card -->
+            <rect x="146" y="134" width="188" height="130" rx="18" fill="#121920" stroke="#22303C"/>
+            <rect x="158" y="146" width="56" height="20" rx="10" fill="#FF4D4D" fill-opacity=".14"/>
+            <circle class="blink" cx="170" cy="156" r="4" fill="#FF4D4D"/>
+            <text x="179" y="160" font-size="9.5" font-weight="900" fill="#FF7A7A" data-i18n="art.live">LIVE</text>
+            <text class="min-old" x="322" y="160" text-anchor="end" font-size="11" font-weight="800" fill="#9AA6B3">67′</text>
+            <text class="min-new anim-only" x="322" y="160" text-anchor="end" font-size="11" font-weight="800" fill="#9AA6B3">68′</text>
+            <circle cx="190" cy="206" r="22" fill="url(#brandG)"/><text x="190" y="210.5" text-anchor="middle" font-size="12" font-weight="900" fill="#03130E">KF</text>
+            <circle cx="290" cy="206" r="22" fill="url(#blueG)"/><text x="290" y="210.5" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">TS</text>
+            <text class="sc-old" x="224" y="216" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">1</text>
+            <text class="sc-new tb anim-only" x="224" y="216" text-anchor="middle" font-size="28" font-weight="900" fill="#5BE7BE">2</text>
+            <text x="240" y="213" text-anchor="middle" font-size="20" font-weight="700" fill="#677482">–</text>
+            <text x="256" y="216" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">1</text>
+            <rect x="170" y="238" width="40" height="6" rx="3" fill="#2A3440"/><rect x="270" y="238" width="40" height="6" rx="3" fill="#2A3440"/>
+            <!-- goal toast -->
+            <g class="toast tb anim-only">
+              <rect x="150" y="274" width="180" height="44" rx="14" fill="url(#brandG)"/>
+              <use href="#ball" x="160" y="282" width="28" height="28"/>
+              <text x="198" y="301.5" font-size="15" font-weight="900" fill="#03130E" data-i18n="art.goal">GOAL!</text>
+              <text x="318" y="301.5" text-anchor="end" font-size="12" font-weight="800" fill="#03130E" fill-opacity=".65">68′</text>
+            </g>
+            <!-- standings -->
+            <rect x="146" y="330" width="188" height="128" rx="18" fill="#121920" stroke="#22303C"/>
+            <rect x="160" y="344" width="64" height="7" rx="3.5" fill="#2E3A46"/><rect x="296" y="344" width="24" height="7" rx="3.5" fill="#2E3A46"/>
+            <rect class="row-hl anim-only" x="154" y="361" width="172" height="22" rx="8" fill="#27C198" fill-opacity=".14"/>
+            <g font-size="11" font-weight="800" fill="#677482"><text x="164" y="376">1</text><text x="164" y="400">2</text><text x="164" y="424">3</text><text x="164" y="448">4</text></g>
+            <g class="row-down"><circle cx="184" cy="372" r="7" fill="#5B8CFF"/><rect x="198" y="369" width="64" height="6" rx="3" fill="#3A4654"/><text x="320" y="376" text-anchor="end" font-size="11" font-weight="800" fill="#E8EEF3">12</text></g>
+            <g class="row-up"><circle cx="184" cy="396" r="7" fill="#27C198"/><rect x="198" y="393" width="58" height="6" rx="3" fill="#5BE7BE" fill-opacity=".75"/>
+              <text class="pts-old" x="320" y="400" text-anchor="end" font-size="11" font-weight="800" fill="#E8EEF3">10</text>
+              <text class="pts-new anim-only" x="320" y="400" text-anchor="end" font-size="11" font-weight="900" fill="#5BE7BE">13</text></g>
+            <g><circle cx="184" cy="420" r="7" fill="#F2C14E"/><rect x="198" y="417" width="50" height="6" rx="3" fill="#3A4654"/><text x="320" y="424" text-anchor="end" font-size="11" font-weight="800" fill="#E8EEF3">9</text></g>
+            <g><circle cx="184" cy="444" r="7" fill="#A78BFA"/><rect x="198" y="441" width="44" height="6" rx="3" fill="#3A4654"/><text x="320" y="448" text-anchor="end" font-size="11" font-weight="800" fill="#E8EEF3">7</text></g>
+            <!-- tab bar -->
+            <rect x="146" y="470" width="188" height="28" rx="14" fill="#121920" stroke="#22303C"/>
+            <g fill="#3A4654"><circle cx="176" cy="484" r="4"/><circle cx="208" cy="484" r="4"/><circle cx="272" cy="484" r="4"/><circle cx="304" cy="484" r="4"/></g>
+            <circle cx="240" cy="484" r="5" fill="#27C198"/>
+            <path d="M132 34h120L176 506h-44z" fill="#fff" opacity=".025"/>
+          </g>
+        </g>
+        <!-- bracket card -->
+        <g class="float-a" filter="url(#sh)">
+          <rect x="12" y="170" width="136" height="112" rx="16" fill="#10161D" stroke="#253140"/>
+          <rect x="26" y="183" width="48" height="6" rx="3" fill="#3A4654"/>
+          <g fill="#1C2530"><rect x="26" y="198" width="36" height="14" rx="7"/><rect x="26" y="218" width="36" height="14" rx="7"/><rect x="26" y="240" width="36" height="14" rx="7"/><rect x="26" y="260" width="36" height="14" rx="7"/></g>
+          <circle cx="34" cy="205" r="3.5" fill="#27C198"/><circle cx="34" cy="225" r="3.5" fill="#FF7A59"/><circle cx="34" cy="247" r="3.5" fill="#5B8CFF"/><circle cx="34" cy="267" r="3.5" fill="#A78BFA"/>
+          <g fill="none" stroke="#2A3440" stroke-width="2"><path d="M62 205H72V225H62M72 215H82"/><path d="M62 247H72V267H62M72 257H82"/><path d="M112 215H118V257H112M118 236H124"/></g>
+          <g fill="none" stroke="#27C198" stroke-width="2" stroke-linecap="round"><path class="draw" pathLength="100" d="M62 205H72V225H62M72 215H82"/><path class="draw" pathLength="100" d="M62 247H72V267H62M72 257H82"/><path class="draw" style="animation-delay:1.4s" pathLength="100" d="M112 215H118V257H112M118 236H124"/></g>
+          <g class="appear tb" style="animation-delay:.9s"><rect x="82" y="208" width="30" height="14" rx="7" fill="#1C2530" stroke="#27C198"/><circle cx="90" cy="215" r="3.5" fill="#27C198"/></g>
+          <g class="appear tb" style="animation-delay:1s"><rect x="82" y="250" width="30" height="14" rx="7" fill="#1C2530" stroke="#27C198"/><circle cx="90" cy="257" r="3.5" fill="#5B8CFF"/></g>
+          <use class="appear tb" style="animation-delay:2s" href="#trophyS" x="122" y="226" width="22" height="22"/>
+        </g>
+        <!-- notification card -->
+        <g class="float-b" filter="url(#sh)">
+          <rect x="338" y="372" width="118" height="64" rx="16" fill="#10161D" stroke="#253140"/>
+          <rect x="348" y="386" width="36" height="36" rx="11" fill="#27C198" fill-opacity=".16"/>
+          <use href="#i-bell" x="356" y="394" width="20" height="20" color="#27C198"/>
+          <rect x="392" y="392" width="52" height="7" rx="3.5" fill="#E8EEF3" fill-opacity=".9"/>
+          <rect x="392" y="406" width="28" height="6" rx="3" fill="#4A5866"/>
+          <text x="446" y="412" text-anchor="end" font-size="10" font-weight="900" fill="#5BE7BE">2–1</text>
+        </g>
+        <!-- verified avatar -->
+        <g class="float-c">
+          <circle cx="404" cy="136" r="31" fill="none" stroke="url(#goldG)" stroke-width="3.5"/>
+          <circle class="spin-c tb" cx="404" cy="136" r="31" fill="none" stroke="#FFF6D6" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="20 175"/>
+          <circle cx="404" cy="136" r="25" fill="#1A232D"/>
+          <g clip-path="url(#avClip)" fill="#9AA6B3"><circle cx="404" cy="129" r="8.5"/><path d="M388 160c2.5-10 8.5-14.5 16-14.5s13.5 4.5 16 14.5z"/></g>
+          <use href="#diamond" x="410" y="144" width="26" height="26"/>
+        </g>
+        <!-- ball -->
+        <ellipse class="ball-shadow tb" cx="64" cy="500" rx="20" ry="5" fill="#000"/>
+        <g transform="translate(64 476)"><g class="ball-bounce"><use href="#ball" x="-22" y="-22" width="44" height="44"/></g></g>
+        <use class="tw tb" href="#i-spark" x="88" y="78" width="14" height="14" color="#F2C14E"/>
+        <use class="tw tb" style="animation-delay:.8s" href="#i-spark" x="430" y="250" width="12" height="12" color="#5BE7BE"/>
+        <use class="tw tb" style="animation-delay:1.6s" href="#i-spark" x="40" y="330" width="10" height="10" color="#fff"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="strip" aria-label="AcupZ in numbers">
+  <div class="wrap strip-in">
+    <div class="stat reveal"><b data-count="6">6</b><span data-i18n="stat.roles">account types</span></div>
+    <div class="stat reveal"><b data-count="40" data-suffix="+">40+</b><span data-i18n="stat.langs">languages</span></div>
+    <div class="stat reveal"><b data-count="3">3</b><span data-i18n="stat.formats">tournament formats</span></div>
+    <div class="stat reveal"><b data-i18n="stat.free.v">Free</b><span data-i18n="stat.free">to download &amp; use</span></div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="how.kicker">How it works</span>
+      <h2 data-i18n="how.title">From download to kick-off in minutes</h2>
+      <p data-i18n="how.sub">Three simple steps and you're part of the game.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <div class="step-art" aria-hidden="true">
+          <svg viewBox="0 0 300 170">
+            <defs><radialGradient id="stepGlow"><stop offset="0" stop-color="#27C198" stop-opacity=".22"/><stop offset="1" stop-color="#27C198" stop-opacity="0"/></radialGradient></defs>
+            <circle cx="150" cy="88" r="80" fill="url(#stepGlow)"/>
+            <rect x="112" y="14" width="76" height="146" rx="16" fill="#10161D" stroke="#2A3542" stroke-width="2"/>
+            <rect x="118" y="20" width="64" height="134" rx="11" fill="#0A0E13"/>
+            <rect x="140" y="25" width="20" height="5" rx="2.5" fill="#000"/>
+            <circle cx="150" cy="82" r="26" fill="none" stroke="#1E2832" stroke-width="4"/>
+            <circle class="prog" cx="150" cy="82" r="26" fill="none" stroke="#27C198" stroke-width="4" stroke-linecap="round" pathLength="100" transform="rotate(-90 150 82)"/>
+            <rect x="134" y="66" width="32" height="32" rx="9" fill="#0B0D12" stroke="#27C198" stroke-opacity=".5"/>
+            <text x="150" y="90" text-anchor="middle" font-family="Montserrat,Cairo,sans-serif" font-weight="900" font-size="20" fill="#27C198">Z</text>
+            <rect x="136" y="120" width="28" height="5" rx="2.5" fill="#2E3A46"/><rect x="140" y="130" width="20" height="4" rx="2" fill="#1F2832"/>
+            <path class="dl-arrow anim-only" d="M150 22V46M141 37l9 9 9-9" fill="none" stroke="#5BE7BE" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <g class="pop tb"><circle cx="172" cy="60" r="10" fill="#27C198"/><path d="M167.5 60.5l3 3 6-6.5" fill="none" stroke="#03130E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+            <use class="tw tb" href="#i-spark" x="70" y="40" width="12" height="12" color="#5BE7BE"/>
+            <use class="tw tb" style="animation-delay:1s" href="#i-spark" x="216" y="116" width="10" height="10" color="#F2C14E"/>
+          </svg>
+        </div>
+        <span class="step-n">1</span>
+        <h3 data-i18n="how.s1.t">Download AcupZ</h3>
+        <p data-i18n="how.s1.d">Free on the App Store and Google Play. Sign in with Apple, Google, your phone number or email.</p>
+      </article>
+      <article class="step reveal">
+        <div class="step-art" aria-hidden="true">
+          <svg viewBox="0 0 300 170">
+            <g class="roles6">
+              <g color="#27C198"><circle class="pick tb" cx="90" cy="56" r="28" fill="none" stroke="currentColor" stroke-width="2.5"/><g class="tile tb"><circle cx="90" cy="56" r="22" fill="#141B23" stroke="#253140"/><use href="#i-trophy" x="79" y="45" width="22" height="22"/></g></g>
+              <g color="#5B8CFF"><circle class="pick tb" cx="150" cy="56" r="28" fill="none" stroke="currentColor" stroke-width="2.5"/><g class="tile tb"><circle cx="150" cy="56" r="22" fill="#141B23" stroke="#253140"/><use href="#i-shield" x="139" y="45" width="22" height="22"/></g></g>
+              <g color="#F2C14E"><circle class="pick tb" cx="210" cy="56" r="28" fill="none" stroke="currentColor" stroke-width="2.5"/><g class="tile tb"><circle cx="210" cy="56" r="22" fill="#141B23" stroke="#253140"/><use href="#i-shirt" x="199" y="45" width="22" height="22"/></g></g>
+              <g color="#A78BFA"><circle class="pick tb" cx="90" cy="118" r="28" fill="none" stroke="currentColor" stroke-width="2.5"/><g class="tile tb"><circle cx="90" cy="118" r="22" fill="#141B23" stroke="#253140"/><use href="#i-board" x="79" y="107" width="22" height="22"/></g></g>
+              <g color="#FF7A59"><circle class="pick tb" cx="150" cy="118" r="28" fill="none" stroke="currentColor" stroke-width="2.5"/><g class="tile tb"><circle cx="150" cy="118" r="22" fill="#141B23" stroke="#253140"/><use href="#i-whistle" x="139" y="107" width="22" height="22"/></g></g>
+              <g color="#38BDF8"><circle class="pick tb" cx="210" cy="118" r="28" fill="none" stroke="currentColor" stroke-width="2.5"/><g class="tile tb"><circle cx="210" cy="118" r="22" fill="#141B23" stroke="#253140"/><use href="#i-heart" x="199" y="107" width="22" height="22"/></g></g>
+            </g>
+          </svg>
+        </div>
+        <span class="step-n">2</span>
+        <h3 data-i18n="how.s2.t">Choose your account</h3>
+        <p data-i18n="how.s2.d">Organiser, club, player, coach, referee or fan — each account gets the tools made for its role.</p>
+      </article>
+      <article class="step reveal">
+        <div class="step-art" aria-hidden="true">
+          <svg viewBox="0 0 300 170">
+            <path d="M10 142H290" stroke="#1E2832" stroke-width="2"/>
+            <g class="net"><path d="M216 54V142M226 54V142M236 54V142M246 54V142M256 54V142M266 54V142M276 54V142M208 64H284M208 76H284M208 88H284M208 100H284M208 112H284M208 124H284M208 136H284" stroke="rgba(255,255,255,.16)" stroke-width="1"/></g>
+            <path d="M206 142V52H286V142" fill="none" stroke="#F3F6F9" stroke-width="4" stroke-linejoin="round"/>
+            <g class="trail anim-only" stroke="#5BE7BE" stroke-width="2.5" stroke-linecap="round"><path d="M22 112h14M16 120h18M24 128h12"/></g>
+            <g transform="translate(52 120)"><g class="shot"><g class="spin-ball tb"><use href="#ball" x="-14" y="-14" width="28" height="28"/></g></g></g>
+            <g class="cf tb anim-only"><circle cx="220" cy="64" r="3" fill="#27C198"/><circle cx="268" cy="60" r="2.5" fill="#F2C14E"/><circle cx="274" cy="96" r="3" fill="#5B8CFF"/><circle cx="222" cy="104" r="2.5" fill="#FF7A59"/><circle cx="246" cy="52" r="2" fill="#fff"/><circle cx="212" cy="84" r="2" fill="#A78BFA"/></g>
+          </svg>
+        </div>
+        <span class="step-n">3</span>
+        <h3 data-i18n="how.s3.t">Step onto the pitch</h3>
+        <p data-i18n="how.s3.d">Create a tournament, build your squad or follow your team — and get every result live.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACCOUNTS ================= -->
+<section class="sec sec-alt" id="accounts">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="acc.kicker">One app · six accounts</span>
+      <h2 data-i18n="acc.title">Made for everyone on and off the pitch</h2>
+      <p data-i18n="acc.sub">Pick a role to see how AcupZ works for you.</p>
+    </div>
+    <div class="tabs reveal" role="tablist" aria-label="Account types">
+      <button class="tab active" role="tab" id="tab-org" aria-controls="panel-org" aria-selected="true" style="--c:var(--org)"><svg><use href="#i-trophy"/></svg><span data-i18n="role.org">Organiser</span><i class="bar"></i></button>
+      <button class="tab" role="tab" id="tab-club" aria-controls="panel-club" aria-selected="false" tabindex="-1" style="--c:var(--club)"><svg><use href="#i-shield"/></svg><span data-i18n="role.club">Club</span><i class="bar"></i></button>
+      <button class="tab" role="tab" id="tab-player" aria-controls="panel-player" aria-selected="false" tabindex="-1" style="--c:var(--player)"><svg><use href="#i-shirt"/></svg><span data-i18n="role.player">Player</span><i class="bar"></i></button>
+      <button class="tab" role="tab" id="tab-coach" aria-controls="panel-coach" aria-selected="false" tabindex="-1" style="--c:var(--coach)"><svg><use href="#i-board"/></svg><span data-i18n="role.coach">Coach</span><i class="bar"></i></button>
+      <button class="tab" role="tab" id="tab-ref" aria-controls="panel-ref" aria-selected="false" tabindex="-1" style="--c:var(--referee)"><svg><use href="#i-whistle"/></svg><span data-i18n="role.ref">Referee</span><i class="bar"></i></button>
+      <button class="tab" role="tab" id="tab-fan" aria-controls="panel-fan" aria-selected="false" tabindex="-1" style="--c:var(--fan)"><svg><use href="#i-heart"/></svg><span data-i18n="role.fan">Fan</span><i class="bar"></i></button>
+    </div>
+
+    <div class="panels reveal">
+      <!-- ORGANISER -->
+      <div class="panel active" role="tabpanel" id="panel-org" aria-labelledby="tab-org" style="--c:var(--org)">
+        <div class="panel-art" aria-hidden="true">
+          <svg viewBox="0 0 360 300">
+            <defs><radialGradient id="tGlow"><stop offset="0" stop-color="#F2C14E" stop-opacity=".55"/><stop offset="1" stop-color="#F2C14E" stop-opacity="0"/></radialGradient></defs>
+            <g><rect x="252" y="20" width="86" height="28" rx="14" fill="#FF4D4D" fill-opacity=".12" stroke="#FF4D4D" stroke-opacity=".35"/><circle class="blink" cx="268" cy="34" r="4.5" fill="#FF4D4D"/><text x="280" y="38.5" font-size="11" font-weight="900" fill="#FF8A8A" data-i18n="art.live">LIVE</text></g>
+            <g fill="#141B23" stroke="#253140"><rect x="24" y="52" width="96" height="30" rx="15"/><rect x="24" y="98" width="96" height="30" rx="15"/><rect x="24" y="172" width="96" height="30" rx="15"/><rect x="24" y="218" width="96" height="30" rx="15"/></g>
+            <circle cx="42" cy="67" r="8" fill="#27C198"/><circle cx="42" cy="113" r="8" fill="#FF7A59"/><circle cx="42" cy="187" r="8" fill="#5B8CFF"/><circle cx="42" cy="233" r="8" fill="#A78BFA"/>
+            <g fill="#3A4654"><rect x="56" y="64" width="46" height="6" rx="3"/><rect x="56" y="110" width="40" height="6" rx="3"/><rect x="56" y="184" width="44" height="6" rx="3"/><rect x="56" y="230" width="38" height="6" rx="3"/></g>
+            <g fill="none" stroke="#2A3440" stroke-width="2.5"><path d="M120 67H138V113H120M138 90H156"/><path d="M120 187H138V233H120M138 210H156"/><path d="M252 90H270V210H252M270 150H284"/></g>
+            <g fill="none" stroke="#27C198" stroke-width="2.5" stroke-linecap="round"><path class="draw" pathLength="100" d="M120 67H138V113H120M138 90H156"/><path class="draw" pathLength="100" d="M120 187H138V233H120M138 210H156"/><path class="draw" style="animation-delay:1.5s" pathLength="100" d="M252 90H270V210H252M270 150H284"/></g>
+            <g class="appear tb" style="animation-delay:1s"><rect x="156" y="75" width="96" height="30" rx="15" fill="#141B23" stroke="#27C198"/><circle cx="174" cy="90" r="8" fill="#27C198"/><rect x="188" y="87" width="46" height="6" rx="3" fill="#CBD5E1" fill-opacity=".8"/></g>
+            <g class="appear tb" style="animation-delay:1.1s"><rect x="156" y="195" width="96" height="30" rx="15" fill="#141B23" stroke="#27C198"/><circle cx="174" cy="210" r="8" fill="#5B8CFF"/><rect x="188" y="207" width="44" height="6" rx="3" fill="#CBD5E1" fill-opacity=".8"/></g>
+            <circle class="glowp tb" cx="314" cy="150" r="32" fill="url(#tGlow)" style="animation-delay:2.1s"/>
+            <use href="#trophyS" x="294" y="130" width="40" height="40"/>
+            <g class="appear tb" style="animation-delay:.2s"><rect x="24" y="262" width="96" height="26" rx="13" fill="#10161D" stroke="#253140"/><use href="#i-stopwatch" x="32" y="267" width="16" height="16" color="#27C198"/><rect x="54" y="272" width="50" height="5" rx="2.5" fill="#3A4654"/></g>
+            <g class="appear tb" style="animation-delay:.35s"><rect x="132" y="262" width="96" height="26" rx="13" fill="#10161D" stroke="#253140"/><use href="#i-stopwatch" x="140" y="267" width="16" height="16" color="#27C198"/><rect x="162" y="272" width="50" height="5" rx="2.5" fill="#3A4654"/></g>
+            <g class="appear tb" style="animation-delay:.5s"><rect x="240" y="262" width="96" height="26" rx="13" fill="#10161D" stroke="#253140"/><use href="#i-whistle" x="248" y="267" width="16" height="16" color="#FF7A59"/><rect x="270" y="272" width="50" height="5" rx="2.5" fill="#3A4654"/></g>
+          </svg>
+        </div>
+        <div class="panel-copy">
+          <span class="role-tag"><svg><use href="#i-trophy"/></svg><span data-i18n="role.org">Organiser</span></span>
+          <h3 data-i18n="org.t">Run a professional tournament</h3>
+          <p data-i18n="org.d">Everything from the draw to the final whistle, managed from your phone.</p>
+          <ol class="howto">
+            <li><b>1</b><span data-i18n="org.1">Create a league, group-stage or knockout tournament for football or futsal.</span></li>
+            <li><b>2</b><span data-i18n="org.2">Invite clubs, approve their squads and set the squad deadline.</span></li>
+            <li><b>3</b><span data-i18n="org.3">Schedule matches, venues and kick-off times, and assign referees.</span></li>
+            <li><b>4</b><span data-i18n="org.4">Run every match live — goals, cards, substitutions and the clock. Standings and brackets update automatically.</span></li>
+          </ol>
+          <p class="note"><svg><use href="#i-info"/></svg><span data-i18n="org.note">Organiser accounts are reviewed by our team before you create your first tournament.</span></p>
+        </div>
+      </div>
+
+      <!-- CLUB -->
+      <div class="panel" role="tabpanel" id="panel-club" aria-labelledby="tab-club" hidden style="--c:var(--club)">
+        <div class="panel-art" aria-hidden="true">
+          <svg viewBox="0 0 360 300">
+            <defs>
+              <clipPath id="shieldClip"><path d="M104 46l66 24v50c0 50-30 82-66 100-36-18-66-50-66-100V70z"/></clipPath>
+              <linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            </defs>
+            <path d="M104 46l66 24v50c0 50-30 82-66 100-36-18-66-50-66-100V70z" fill="url(#blueG)"/>
+            <g clip-path="url(#shieldClip)">
+              <g fill="#fff" fill-opacity=".09"><rect x="46" y="40" width="14" height="190"/><rect x="74" y="40" width="14" height="190"/><rect x="102" y="40" width="14" height="190"/><rect x="130" y="40" width="14" height="190"/><rect x="158" y="40" width="14" height="190"/></g>
+              <rect class="shimmer" x="20" y="30" width="44" height="210" fill="url(#shine)"/>
+            </g>
+            <path d="M104 46l66 24v50c0 50-30 82-66 100-36-18-66-50-66-100V70z" fill="none" stroke="#B9CDFF" stroke-opacity=".55" stroke-width="2.5"/>
+            <use href="#i-star" x="94" y="70" width="20" height="20" color="#fff"/>
+            <use href="#ball" x="80" y="112" width="48" height="48"/>
+            <rect x="196" y="40" width="144" height="196" rx="18" fill="#10161D" stroke="#253140"/>
+            <rect x="212" y="56" width="62" height="8" rx="4" fill="#3A4654"/><rect x="300" y="52" width="26" height="16" rx="8" fill="#5B8CFF" fill-opacity=".2"/>
+            <g class="slide" style="animation-delay:.2s"><rect x="208" y="78" width="120" height="32" rx="10" fill="#141B23"/><circle cx="224" cy="94" r="10" fill="#5B8CFF" fill-opacity=".2"/><text x="224" y="98" text-anchor="middle" font-size="10" font-weight="900" fill="#9DBBFF">7</text><circle cx="248" cy="94" r="8" fill="#2A3440"/><rect x="262" y="89" width="52" height="5" rx="2.5" fill="#CBD5E1" fill-opacity=".8"/><rect x="262" y="98" width="34" height="4" rx="2" fill="#4A5866"/></g>
+            <g class="slide" style="animation-delay:.5s"><rect x="208" y="116" width="120" height="32" rx="10" fill="#141B23"/><circle cx="224" cy="132" r="10" fill="#5B8CFF" fill-opacity=".2"/><text x="224" y="136" text-anchor="middle" font-size="10" font-weight="900" fill="#9DBBFF">10</text><circle cx="248" cy="132" r="8" fill="#2A3440"/><rect x="262" y="127" width="46" height="5" rx="2.5" fill="#CBD5E1" fill-opacity=".8"/><rect x="262" y="136" width="30" height="4" rx="2" fill="#4A5866"/></g>
+            <g class="slide" style="animation-delay:.8s"><rect x="208" y="154" width="120" height="32" rx="10" fill="#141B23"/><circle cx="224" cy="170" r="10" fill="#5B8CFF" fill-opacity=".2"/><text x="224" y="174" text-anchor="middle" font-size="10" font-weight="900" fill="#9DBBFF">4</text><circle cx="248" cy="170" r="8" fill="#2A3440"/><rect x="262" y="165" width="54" height="5" rx="2.5" fill="#CBD5E1" fill-opacity=".8"/><rect x="262" y="174" width="36" height="4" rx="2" fill="#4A5866"/></g>
+            <g class="slide" style="animation-delay:1.1s"><rect x="208" y="192" width="120" height="32" rx="10" fill="#141B23"/><circle cx="224" cy="208" r="10" fill="#5B8CFF" fill-opacity=".2"/><text x="224" y="212" text-anchor="middle" font-size="10" font-weight="900" fill="#9DBBFF">1</text><circle cx="248" cy="208" r="8" fill="#2A3440"/><rect x="262" y="203" width="42" height="5" rx="2.5" fill="#CBD5E1" fill-opacity=".8"/><rect x="262" y="212" width="28" height="4" rx="2" fill="#4A5866"/></g>
+            <g class="appear tb" style="animation-delay:1.6s"><rect x="28" y="248" width="156" height="36" rx="18" fill="#27C198" fill-opacity=".14" stroke="#27C198" stroke-opacity=".45"/><use href="#trophyS" x="40" y="255" width="22" height="22"/><rect x="70" y="263" width="64" height="6" rx="3" fill="#BFF3E2" fill-opacity=".85"/><circle cx="162" cy="266" r="10" fill="#27C198"/><path d="M157.5 266.5l3 3 6-6.5" fill="none" stroke="#03130E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+          </svg>
+        </div>
+        <div class="panel-copy">
+          <span class="role-tag"><svg><use href="#i-shield"/></svg><span data-i18n="role.club">Club</span></span>
+          <h3 data-i18n="club.t">Manage your club like the pros</h3>
+          <p data-i18n="club.d">Your crest, your squad and your tournaments — all in one place.</p>
+          <ol class="howto">
+            <li><b>1</b><span data-i18n="club.1">Create your club with its crest and colours.</span></li>
+            <li><b>2</b><span data-i18n="club.2">Build your squad by inviting players, and add your coach.</span></li>
+            <li><b>3</b><span data-i18n="club.3">Join tournaments by invitation or application and submit your squad before the deadline.</span></li>
+            <li><b>4</b><span data-i18n="club.4">Follow fixtures, results and standings, and share your result images.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- PLAYER -->
+      <div class="panel" role="tabpanel" id="panel-player" aria-labelledby="tab-player" hidden style="--c:var(--player)">
+        <div class="panel-art" aria-hidden="true">
+          <svg viewBox="0 0 360 300">
+            <defs>
+              <linearGradient id="pcard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#231D0D"/><stop offset=".55" stop-color="#11161C"/></linearGradient>
+              <clipPath id="pAv"><circle cx="180" cy="94" r="37"/></clipPath>
+            </defs>
+            <rect x="80" y="20" width="200" height="262" rx="24" fill="url(#pcard)" stroke="url(#goldG)" stroke-opacity=".5" stroke-width="1.5"/>
+            <circle cx="180" cy="94" r="44" fill="none" stroke="url(#goldG)" stroke-width="4"/>
+            <circle class="spin-c tb" cx="180" cy="94" r="44" fill="none" stroke="#FFF6D6" stroke-width="4" stroke-linecap="round" stroke-dasharray="26 250"/>
+            <circle cx="180" cy="94" r="37" fill="#1A232D"/>
+            <g clip-path="url(#pAv)" fill="#9AA6B3"><circle cx="180" cy="84" r="13"/><path d="M154 132c4-16 13-23 26-23s22 7 26 23z"/></g>
+            <use class="badge-p tb" href="#diamond" x="202" y="114" width="30" height="30"/>
+            <rect x="130" y="152" width="100" height="10" rx="5" fill="#F3F6F9"/>
+            <rect x="150" y="170" width="60" height="7" rx="3.5" fill="#4A5866"/>
+            <g fill="#fff" fill-opacity=".045" stroke="#2A3440"><rect x="96" y="196" width="54" height="66" rx="12"/><rect x="153" y="196" width="54" height="66" rx="12"/><rect x="210" y="196" width="54" height="66" rx="12"/></g>
+            <use href="#ball" x="114" y="206" width="18" height="18"/>
+            <use href="#i-star" x="171" y="206" width="18" height="18" color="#F2C14E"/>
+            <use href="#i-shirt" x="228" y="206" width="18" height="18" color="#9AA6B3"/>
+            <g font-size="18" font-weight="900" fill="#fff" text-anchor="middle"><text x="123" y="250">24</text><text x="180" y="250">7</text><text x="237" y="250">31</text></g>
+            <text class="plus anim-only" x="123" y="196" text-anchor="middle" font-size="13" font-weight="900" fill="#5BE7BE">+1</text>
+            <use class="tw tb" href="#i-spark" x="58" y="52" width="16" height="16" color="#F2C14E"/>
+            <use class="tw tb" style="animation-delay:.7s" href="#i-spark" x="294" y="76" width="12" height="12" color="#F2C14E"/>
+            <use class="tw tb" style="animation-delay:1.4s" href="#i-spark" x="292" y="232" width="14" height="14" color="#FFE7A8"/>
+            <use class="tw tb" style="animation-delay:2s" href="#i-spark" x="54" y="210" width="10" height="10" color="#FFE7A8"/>
+          </svg>
+        </div>
+        <div class="panel-copy">
+          <span class="role-tag"><svg><use href="#i-shirt"/></svg><span data-i18n="role.player">Player</span></span>
+          <h3 data-i18n="player.t">Build your football career</h3>
+          <p data-i18n="player.d">A public profile that grows with every match you play.</p>
+          <ol class="howto">
+            <li><b>1</b><span data-i18n="player.1">Create your player profile with your photo, position and shirt number.</span></li>
+            <li><b>2</b><span data-i18n="player.2">Accept your club's invitation to join its squad.</span></li>
+            <li><b>3</b><span data-i18n="player.3">Your goals, cards and Man of the Match awards are added to your profile automatically.</span></li>
+            <li><b>4</b><span data-i18n="player.4">Go Pro to add your social links and apply for the gold verified badge.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- COACH -->
+      <div class="panel" role="tabpanel" id="panel-coach" aria-labelledby="tab-coach" hidden style="--c:var(--coach)">
+        <div class="panel-art" aria-hidden="true">
+          <svg viewBox="0 0 360 300">
+            <rect x="24" y="20" width="312" height="212" rx="18" fill="#0E2A22" stroke="#1F4D3F" stroke-width="2"/>
+            <g fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"><rect x="36" y="32" width="288" height="188" rx="4"/><path d="M180 32V220"/><circle cx="180" cy="126" r="28"/><rect x="36" y="86" width="42" height="80"/><rect x="282" y="86" width="42" height="80"/></g>
+            <g fill="none" stroke="#5BE7BE" stroke-width="2" stroke-linecap="round"><path class="ants" d="M76 120L104 86"/><path class="ants" d="M116 86L144 120"/><path class="ants" d="M157 122L193 95"/><path class="ants" d="M208 94L302 122"/></g>
+            <g fill="#A78BFA" stroke="#fff" stroke-width="1.6">
+              <circle class="pulse-o tb" cx="70" cy="126" r="8"/><circle class="pulse-o tb" style="animation-delay:.4s" cx="110" cy="80" r="8"/><circle class="pulse-o tb" style="animation-delay:.8s" cx="112" cy="172" r="8"/>
+              <circle class="pulse-o tb" style="animation-delay:1.2s" cx="150" cy="126" r="8"/><circle class="pulse-o tb" style="animation-delay:1.6s" cx="200" cy="90" r="8"/><circle class="pulse-o tb" style="animation-delay:2s" cx="205" cy="165" r="8"/>
+            </g>
+            <g stroke="#FF7A59" stroke-width="3" stroke-linecap="round"><path d="M245 95l10 10M255 95l-10 10"/><path d="M250 147l10 10M260 147l-10 10"/><path d="M290 121l10 10M300 121l-10 10"/></g>
+            <circle r="5.5" fill="#fff" stroke="#0E2A22" stroke-width="1.5">
+              <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" path="M70 126L110 80L150 126L200 90L312 126" keyPoints="0;0.2025;0.2025;0.405;0.405;0.61;0.61;1;1" keyTimes="0;0.1;0.2;0.3;0.4;0.5;0.6;0.75;1"/>
+            </circle>
+            <rect x="24" y="246" width="200" height="40" rx="20" fill="#141B23" stroke="#253140"/>
+            <circle cx="46" cy="266" r="13" fill="#2A3440" stroke="#A78BFA" stroke-width="2"/>
+            <rect x="66" y="258" width="66" height="6" rx="3" fill="#E8EEF3"/><rect x="66" y="270" width="42" height="5" rx="2.5" fill="#4A5866"/>
+            <use class="appear tb" style="animation-delay:.3s" href="#trophyS" x="146" y="257" width="20" height="20"/>
+            <use class="appear tb" style="animation-delay:.6s" href="#trophyS" x="170" y="257" width="20" height="20"/>
+            <use class="appear tb" style="animation-delay:.9s" href="#trophyS" x="194" y="257" width="20" height="20"/>
+            <rect x="238" y="246" width="98" height="40" rx="20" fill="#A78BFA" fill-opacity=".14" stroke="#A78BFA" stroke-opacity=".45"/>
+            <use href="#i-board" x="250" y="256" width="20" height="20" color="#CDBEFF"/>
+            <text x="304" y="271.5" text-anchor="middle" font-size="13" font-weight="900" fill="#CDBEFF">4-3-3</text>
+          </svg>
+        </div>
+        <div class="panel-copy">
+          <span class="role-tag"><svg><use href="#i-board"/></svg><span data-i18n="role.coach">Coach</span></span>
+          <h3 data-i18n="coach.t">Show your coaching career</h3>
+          <p data-i18n="coach.d">Your teams, matches and trophies on one profile.</p>
+          <ol class="howto">
+            <li><b>1</b><span data-i18n="coach.1">Create your coach profile.</span></li>
+            <li><b>2</b><span data-i18n="coach.2">Accept your club's invitation to lead the team.</span></li>
+            <li><b>3</b><span data-i18n="coach.3">Appear in every match lineup next to your team.</span></li>
+            <li><b>4</b><span data-i18n="coach.4">Build your record and trophy cabinet as your team wins.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- REFEREE -->
+      <div class="panel" role="tabpanel" id="panel-ref" aria-labelledby="tab-ref" hidden style="--c:var(--referee)">
+        <div class="panel-art" aria-hidden="true">
+          <svg viewBox="0 0 360 300">
+            <defs><linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F7FA"/><stop offset="1" stop-color="#9AA6B3"/></linearGradient></defs>
+            <use href="#i-stopwatch" x="34" y="26" width="34" height="34" color="#FF7A59"/>
+            <text x="76" y="50" font-size="18" font-weight="900" fill="#FFB199">45′</text>
+            <circle cx="96" cy="140" r="30" fill="url(#metal)"/>
+            <rect x="96" y="110" width="74" height="28" rx="8" fill="url(#metal)"/>
+            <circle cx="96" cy="140" r="10" fill="#0B0E13" fill-opacity=".35"/>
+            <rect x="120" y="116" width="16" height="6" rx="3" fill="#0B0E13" fill-opacity=".3"/>
+            <circle cx="68" cy="112" r="9" fill="none" stroke="#FF7A59" stroke-width="3"/>
+            <g fill="none" stroke="#FFD2C4" stroke-width="3" stroke-linecap="round">
+              <path class="wave" d="M182 108a16 16 0 0 1 0 24"/>
+              <path class="wave" style="animation-delay:.3s" d="M192 100a28 28 0 0 1 0 40"/>
+              <path class="wave" style="animation-delay:.6s" d="M202 92a40 40 0 0 1 0 56"/>
+            </g>
+            <rect x="232" y="60" width="66" height="94" rx="8" fill="#FF4D4D" transform="rotate(-10 265 154)"/>
+            <g class="card-r"><rect x="250" y="52" width="66" height="94" rx="8" fill="#FFD43B"/><path d="M256 58l20 0-14 80h-6z" fill="#fff" fill-opacity=".22"/></g>
+            <rect x="24" y="200" width="312" height="80" rx="18" fill="#10161D" stroke="#253140"/>
+            <rect x="40" y="218" width="44" height="44" rx="12" fill="#FF7A59" fill-opacity=".15"/>
+            <rect x="50" y="228" width="24" height="24" rx="4" fill="none" stroke="#FF9B80" stroke-width="2"/><path d="M50 235h24M56 224v6M68 224v6" stroke="#FF9B80" stroke-width="2" stroke-linecap="round"/>
+            <rect x="98" y="226" width="110" height="7" rx="3.5" fill="#E8EEF3"/><rect x="98" y="242" width="80" height="6" rx="3" fill="#4A5866"/>
+            <circle class="ripple tb anim-only" cx="278" cy="240" r="22" fill="none" stroke="#5BE7BE" stroke-width="2"/>
+            <g class="press tb"><rect x="236" y="224" width="84" height="32" rx="16" fill="#27C198"/><path d="M266 240.5l4.5 4.5 9-9.5" fill="none" stroke="#03130E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+          </svg>
+        </div>
+        <div class="panel-copy">
+          <span class="role-tag"><svg><use href="#i-whistle"/></svg><span data-i18n="role.ref">Referee</span></span>
+          <h3 data-i18n="ref.t">Officiate with confidence</h3>
+          <p data-i18n="ref.d">Your assignments and match control, right on your phone.</p>
+          <ol class="howto">
+            <li><b>1</b><span data-i18n="ref.1">Create your referee profile.</span></li>
+            <li><b>2</b><span data-i18n="ref.2">Receive match assignments from organisers and accept them in one tap.</span></li>
+            <li><b>3</b><span data-i18n="ref.3">Run live match control when the organiser hands it over to you.</span></li>
+            <li><b>4</b><span data-i18n="ref.4">Build your officiating record on your public profile.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- FAN -->
+      <div class="panel" role="tabpanel" id="panel-fan" aria-labelledby="tab-fan" hidden style="--c:var(--fan)">
+        <div class="panel-art" aria-hidden="true">
+          <svg viewBox="0 0 360 300">
+            <defs><linearGradient id="skyG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7DD3FC"/><stop offset="1" stop-color="#0E8BC4"/></linearGradient></defs>
+            <rect x="40" y="22" width="136" height="260" rx="26" fill="#0E1319" stroke="#2A3542" stroke-width="3"/>
+            <rect x="48" y="30" width="120" height="244" rx="20" fill="#0A0E13"/>
+            <rect x="88" y="38" width="40" height="9" rx="4.5" fill="#000"/>
+            <circle cx="108" cy="98" r="30" fill="url(#blueG)"/>
+            <use href="#i-shield" x="92" y="82" width="32" height="32" color="#fff"/>
+            <rect x="78" y="140" width="60" height="8" rx="4" fill="#E8EEF3"/><rect x="88" y="156" width="40" height="6" rx="3" fill="#4A5866"/>
+            <g class="follow tb"><rect x="64" y="180" width="88" height="32" rx="16" fill="url(#skyG)"/><use href="#i-heart-f" x="74" y="188" width="16" height="16" color="#03222F"/><rect x="96" y="193" width="44" height="6" rx="3" fill="#03222F" fill-opacity=".7"/></g>
+            <g color="#38BDF8"><use class="heart-r tb anim-only" href="#i-heart-f" x="146" y="168" width="14" height="14"/><use class="heart-r tb anim-only" style="animation-delay:.8s" href="#i-heart-f" x="136" y="172" width="10" height="10"/><use class="heart-r tb anim-only" style="animation-delay:1.6s" href="#i-heart-f" x="156" y="174" width="11" height="11"/></g>
+            <g fill="#fff" fill-opacity=".045" stroke="#1E2832"><rect x="60" y="226" width="30" height="34" rx="8"/><rect x="94" y="226" width="30" height="34" rx="8"/><rect x="128" y="226" width="30" height="34" rx="8"/></g>
+            <g class="notif" filter="url(#sh)"><rect x="150" y="56" width="190" height="52" rx="16" fill="#141B23" stroke="#253140"/><rect x="162" y="66" width="32" height="32" rx="10" fill="#27C198" fill-opacity=".16"/><use href="#ball" x="168" y="72" width="20" height="20"/><rect x="204" y="72" width="88" height="7" rx="3.5" fill="#E8EEF3" fill-opacity=".9"/><rect x="204" y="86" width="60" height="6" rx="3" fill="#4A5866"/><text x="328" y="80" text-anchor="end" font-size="12" font-weight="900" fill="#5BE7BE">2–1</text></g>
+            <g class="notif" style="animation-delay:.9s" filter="url(#sh)"><rect x="150" y="120" width="190" height="52" rx="16" fill="#141B23" stroke="#253140"/><rect x="162" y="130" width="32" height="32" rx="10" fill="#38BDF8" fill-opacity=".16"/><use href="#i-bell" x="168" y="136" width="20" height="20" color="#38BDF8"/><rect x="204" y="136" width="96" height="7" rx="3.5" fill="#E8EEF3" fill-opacity=".9"/><rect x="204" y="150" width="54" height="6" rx="3" fill="#4A5866"/></g>
+            <g class="notif" style="animation-delay:1.8s" filter="url(#sh)"><rect x="150" y="184" width="190" height="52" rx="16" fill="#141B23" stroke="#253140"/><rect x="162" y="194" width="32" height="32" rx="10" fill="#FF6B6B" fill-opacity=".16"/><use href="#i-play" x="168" y="200" width="20" height="20" color="#FF8A8A"/><rect x="204" y="200" width="80" height="7" rx="3.5" fill="#E8EEF3" fill-opacity=".9"/><rect x="204" y="214" width="66" height="6" rx="3" fill="#4A5866"/><circle class="blink" cx="326" cy="210" r="4.5" fill="#FF4D4D"/></g>
+          </svg>
+        </div>
+        <div class="panel-copy">
+          <span class="role-tag"><svg><use href="#i-heart"/></svg><span data-i18n="role.fan">Fan</span></span>
+          <h3 data-i18n="fan.t">Never miss a goal</h3>
+          <p data-i18n="fan.d">Follow your teams and live every match as it happens.</p>
+          <ol class="howto">
+            <li><b>1</b><span data-i18n="fan.1">Follow your favourite teams, players and tournaments.</span></li>
+            <li><b>2</b><span data-i18n="fan.2">Get notified at kick-off and at full time with the final score.</span></li>
+            <li><b>3</b><span data-i18n="fan.3">Watch the live stream when the organiser shares one.</span></li>
+            <li><b>4</b><span data-i18n="fan.4">Check standings, top scorers and brackets at any time.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="sec" id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="feat.kicker">Features</span>
+      <h2 data-i18n="feat.title">Everything a local tournament needs</h2>
+      <p data-i18n="feat.sub">Built for the speed of a live match and the detail of a full season.</p>
+    </div>
+    <div class="feats">
+      <article class="feat reveal" style="--c:#FF6B6B"><div class="ficon"><svg><use href="#i-stopwatch"/></svg></div><h3 data-i18n="f1.t">Live match control</h3><p data-i18n="f1.d">Goals, cards, substitutions and the match clock, recorded as they happen.</p></article>
+      <article class="feat reveal" style="--c:#27C198"><div class="ficon"><svg><use href="#i-table"/></svg></div><h3 data-i18n="f2.t">Automatic standings</h3><p data-i18n="f2.d">League and group tables and top scorers update after every result.</p></article>
+      <article class="feat reveal" style="--c:#5B8CFF"><div class="ficon"><svg><use href="#i-bracket"/></svg></div><h3 data-i18n="f3.t">Knockout brackets</h3><p data-i18n="f3.d">A clear bracket from the first round all the way to the final.</p></article>
+      <article class="feat reveal" style="--c:#A78BFA"><div class="ficon"><svg><use href="#i-image"/></svg></div><h3 data-i18n="f4.t">Shareable result images</h3><p data-i18n="f4.d">A ready-made image for every result, standings table and bracket.</p></article>
+      <article class="feat reveal" style="--c:#FF7A59"><div class="ficon"><svg><use href="#i-play"/></svg></div><h3 data-i18n="f5.t">Live streams</h3><p data-i18n="f5.d">Organisers can add a stream link so fans can watch from anywhere.</p></article>
+      <article class="feat reveal" style="--c:#38BDF8"><div class="ficon"><svg><use href="#i-bell"/></svg></div><h3 data-i18n="f6.t">Smart notifications</h3><p data-i18n="f6.d">Kick-off alerts, full-time results and updates from everything you follow.</p></article>
+      <article class="feat reveal" style="--c:#F2C14E"><div class="ficon"><svg><use href="#i-verified"/></svg></div><h3 data-i18n="f7.t">Gold verified badges</h3><p data-i18n="f7.d">Verified players, coaches, referees, clubs and organisers stand out with a gold ring.</p></article>
+      <article class="feat reveal" style="--c:#5BE7BE"><div class="ficon"><svg><use href="#i-globe"/></svg></div><h3 data-i18n="f8.t">40+ languages</h3><p data-i18n="f8.d">Including Arabic and English, with full right-to-left support.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRO ================= -->
+<section class="sec sec-alt" id="pro">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker" style="color:var(--gold)" data-i18n="pro.kicker">AcupZ Pro</span>
+      <h2 data-i18n="pro.title">Stand out with Pro</h2>
+      <p data-i18n="pro.sub">An optional subscription that adds extra tools and the gold verified badge. AcupZ stays free for everyone.</p>
+    </div>
+    <div class="pro-wrap">
+      <div class="pro-visual reveal" aria-hidden="true">
+        <div class="orbit o1"></div><div class="orbit o2"></div>
+        <div class="ring-wrap">
+          <div class="gold-ring"></div>
+          <div class="avatar"><svg viewBox="0 0 100 100"><circle cx="50" cy="40" r="17" fill="#9AA6B3"/><path d="M16 100c3-24 16-36 34-36s31 12 34 36z" fill="#9AA6B3"/></svg></div>
+          <span class="vbadge"><svg viewBox="0 0 48 48"><use href="#diamond"/></svg></span>
+        </div>
+        <span class="spk s1"><svg><use href="#i-spark"/></svg></span><span class="spk s2"><svg><use href="#i-spark"/></svg></span>
+        <span class="spk s3"><svg><use href="#i-spark"/></svg></span><span class="spk s4"><svg><use href="#i-spark"/></svg></span>
+      </div>
+      <div>
+        <div class="pro-cards">
+          <article class="pro-card reveal">
+            <span class="who" data-i18n="pro.c1.who">Players · Coaches · Referees</span>
+            <h3 data-i18n="pro.c1.t">Personal Pro</h3>
+            <ul>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="pro.c1.1">Social links on your public profile</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="pro.c1.2">Apply for the gold verified badge</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="pro.c1.3">Gold ring shown in search, squads and leaderboards</span></li>
+            </ul>
+          </article>
+          <article class="pro-card reveal">
+            <span class="who" data-i18n="pro.c2.who">Clubs</span>
+            <h3>Club Pro</h3>
+            <ul>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="pro.c2.1">Sponsors page on your team pages</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="pro.c2.2">Social links on all your teams</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="pro.c2.3">Verified club badge and gold ring on your teams</span></li>
+            </ul>
+          </article>
+          <article class="pro-card reveal">
+            <span class="who" data-i18n="pro.c3.who">Organisers</span>
+            <h3>Organizer Pro</h3>
+            <ul>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="pro.c3.1">Sponsors page on your tournament pages</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="pro.c3.2">Live stream links for your matches</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="pro.c3.3">Social links on all your tournaments</span></li>
+              <li><svg><use href="#i-check"/></svg><span data-i18n="pro.c3.4">Verified organiser badge and gold ring on your tournaments</span></li>
+            </ul>
+          </article>
+        </div>
+        <p class="pro-foot reveal"><svg><use href="#i-info"/></svg><span data-i18n="pro.foot">Monthly or yearly plans, billed by the App Store or Google Play. Cancel anytime. Prices are shown in the app for your country.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="faq.kicker">FAQ</span>
+      <h2 data-i18n="faq.title">Questions, answered</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary><span data-i18n="q1">Is AcupZ free?</span><i class="pm"></i></summary><div class="ans" data-i18n="a1">Yes. Downloading and using AcupZ is free. Pro is an optional subscription, and ads can be removed with a one-time purchase.</div></details>
+      <details class="reveal"><summary><span data-i18n="q2">Which sports and tournament formats are supported?</span><i class="pm"></i></summary><div class="ans" data-i18n="a2">Football and futsal — leagues, group stages followed by knockouts, and straight knockout tournaments. Futsal matches can be 5v5, 6v6 or 7v7.</div></details>
+      <details class="reveal"><summary><span data-i18n="q3">How do I organise a tournament?</span><i class="pm"></i></summary><div class="ans" data-i18n="a3">Sign up with an Organiser account. Once our team has reviewed it, you can create tournaments, invite clubs, schedule matches and run them live.</div></details>
+      <details class="reveal"><summary><span data-i18n="q4">Can I change my account type later?</span><i class="pm"></i></summary><div class="ans" data-i18n="a4">Each account has one type, chosen when you sign up, and it can't be changed later — so pick the one that fits your role.</div></details>
+      <details class="reveal"><summary><span data-i18n="q5">How do I get the gold verified badge?</span><i class="pm"></i></summary><div class="ans" data-i18n="a5">Subscribe to Pro and apply from the app. Once our team approves it, the badge and gold ring appear on your profile while your subscription is active. If it ends, the badge is hidden and comes back automatically when you subscribe again.</div></details>
+      <details class="reveal"><summary><span data-i18n="q6">How do I cancel my subscription?</span><i class="pm"></i></summary><div class="ans" data-i18n="a6">Subscriptions are managed by the App Store or Google Play. Cancel anytime from your store account — Pro stays active until the end of the period you paid for.</div></details>
+      <details class="reveal"><summary><span data-i18n="q7">Which languages does the app support?</span><i class="pm"></i></summary><div class="ans" data-i18n="a7">AcupZ is available in more than 40 languages, including Arabic and English.</div></details>
+      <details class="reveal"><summary><span data-i18n="q8">How do I delete my account?</span><i class="pm"></i></summary><div class="ans" data-i18n="a8">In the app, go to Settings → Security → Delete Account. You can also follow the steps on our <a href="delete-account.html">account deletion page</a>.</div></details>
+      <details class="reveal"><summary><span data-i18n="q9">How do I report a problem or get help?</span><i class="pm"></i></summary><div class="ans" data-i18n="a9">Use Settings → Help &amp; Support in the app, or send us a message with the <a href="#contact">contact form</a>.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="sec sec-alt" id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="contact.kicker">Contact</span>
+      <h2 data-i18n="contact.title">Let's talk</h2>
+      <p data-i18n="contact.sub">Questions, partnerships or help with your account — send us a message and we'll reply by email.</p>
+    </div>
+    <div class="contact">
+      <div class="c-info reveal">
+        <svg class="plane" viewBox="0 0 120 70" aria-hidden="true"><path class="ants" d="M6 62C30 60 46 50 58 38" fill="none" stroke="#27C198" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/><g class="plane-g"><use href="#i-send" x="62" y="8" width="38" height="38" color="#5BE7BE"/></g></svg>
+        <h3 data-i18n="c.info.t">We're here to help</h3>
+        <p data-i18n="c.info.d">Our team reads every message.</p>
+        <div class="c-line"><span class="ic"><svg><use href="#i-mail"/></svg></span><div><small data-i18n="c.email">Email</small><a href="mailto:admin@acupz.app" dir="ltr">admin@acupz.app</a></div></div>
+        <div class="c-line"><span class="ic"><svg><use href="#i-phone"/></svg></span><div><small data-i18n="c.app">In the app</small><span data-i18n="c.app.v">Settings → Help &amp; Support</span></div></div>
+        <div class="c-line"><span class="ic"><svg><use href="#i-building"/></svg></span><div><small data-i18n="c.company">Company</small><span data-i18n="c.company.v">ACUPZ PTY LTD · Australia</span></div></div>
+      </div>
+
+      <form class="c-form reveal" id="contactForm" novalidate>
+        <div class="row2">
+          <div class="field"><label for="cf-name" data-i18n="form.name">Your name</label><input id="cf-name" name="name" type="text" autocomplete="name" maxlength="80" data-i18n-ph="form.ph.name" placeholder="e.g. Ahmed Ali" required><span class="err" data-i18n="err.name">Please enter your name.</span></div>
+          <div class="field"><label for="cf-email" data-i18n="form.email">Email address</label><input id="cf-email" name="email" type="email" autocomplete="email" maxlength="160" dir="ltr" placeholder="you@example.com" required><span class="err" data-i18n="err.email">Please enter a valid email address.</span></div>
+        </div>
+        <div class="field"><label for="cf-topic" data-i18n="form.topic">Topic</label>
+          <select id="cf-topic" name="topic">
+            <option value="general" data-i18n="topic.general">General question</option>
+            <option value="organise" data-i18n="topic.organise">Organising a tournament</option>
+            <option value="club" data-i18n="topic.club">Clubs &amp; teams</option>
+            <option value="account" data-i18n="topic.account">Account help</option>
+            <option value="pro" data-i18n="topic.pro">Subscriptions &amp; Pro</option>
+            <option value="partner" data-i18n="topic.partner">Partnerships &amp; press</option>
+          </select>
+        </div>
+        <div class="field"><label for="cf-message" data-i18n="form.message">Message</label><textarea id="cf-message" name="message" maxlength="4000" data-i18n-ph="form.ph.message" placeholder="How can we help?" required></textarea><span class="err" data-i18n="err.message">Please write at least 10 characters.</span></div>
+        <div class="hp" aria-hidden="true"><label for="cf-website">Website</label><input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="status" id="formStatus" role="status" aria-live="polite"><svg><use href="#i-check"/></svg><span></span></div>
+        <div class="form-foot">
+          <p class="form-note" data-i18n="form.privacy">We only use your details to reply to you. See our <a href="privacy.html">Privacy Policy</a>.</p>
+          <button class="btn btn-brand" type="submit" id="sendBtn"><span class="spinner"></span><svg class="send-ic"><use href="#i-send"/></svg><span data-i18n="form.send">Send message</span></button>
+        </div>
+        <span hidden id="msg-ok" data-i18n="form.ok">Thanks! Your message has been sent — we'll reply to your email soon.</span>
+        <span hidden id="msg-rate" data-i18n="form.rate">You've sent several messages recently. Please try again later.</span>
+        <span hidden id="msg-fail" data-i18n="form.fail">Your message couldn't be sent. Please try again, or email us at admin@acupz.app.</span>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta" id="get">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <span class="cta-arc a1" aria-hidden="true"></span><span class="cta-arc a2" aria-hidden="true"></span>
+      <span class="cta-ball" aria-hidden="true"><svg viewBox="-24 -24 48 48"><use href="#ball" x="-24" y="-24" width="48" height="48"/></svg></span>
+      <h2 data-i18n="cta.title">Ready for kick-off?</h2>
+      <p data-i18n="cta.sub">Download AcupZ for free and bring your tournament to life.</p>
+      <div class="stores">
+        <a class="store" data-store="ios" href="https://apps.apple.com/app/acupz/id6835291820" target="_blank" rel="noopener"><img data-badge="app-store" src="assets/app-store-en.png" alt="Download on the App Store" width="162" height="54" loading="lazy"></a>
+        <a class="store" data-store="android" href="https://play.google.com/store/apps/details?id=com.acupz.app" target="_blank" rel="noopener"><img data-badge="google-play" src="assets/google-play-en.png" alt="Get it on Google Play" width="181" height="54" loading="lazy"></a>
+      </div>
+      <div class="qr"><img src="assets/qr.svg" alt="" width="66" height="66" loading="lazy"><span data-i18n="hero.qr">Scan with your phone camera to download</span></div>
+    </div>
+  </div>
+</section>
 </main>
+
 <footer>
-  <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a><br>
-  <span>© 2026 ACUPZ PTY LTD. All rights reserved.</span>
+  <div class="wrap foot-in">
+    <a class="brand" href="#top" aria-label="AcupZ"><span class="wordmark">Acup<b>Z</b></span></a>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="privacy.html" data-i18n="foot.privacy">Privacy Policy</a>
+      <a href="terms.html" data-i18n="foot.terms">Terms &amp; Conditions</a>
+      <a href="delete-account.html" data-i18n="foot.delete">Delete account</a>
+      <a href="#contact" data-i18n="foot.contact">Contact</a>
+    </nav>
+    <span data-i18n="foot.rights">© <span class="yr">2026</span> ACUPZ PTY LTD. All rights reserved.</span>
+  </div>
 </footer>
-</body></html>
+
+<script src="assets/site.js?v=1"></script>
+</body>
+</html>
